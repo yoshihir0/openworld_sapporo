@@ -19,8 +19,8 @@ export function showFirstMap(ui: HTMLElement) {
   const text = ui.querySelector('p')!;
   const yes = ui.querySelector<HTMLButtonElement>('.yes')!, pick = ui.querySelector<HTMLButtonElement>('.pick')!;
   const go = (p: Place) => (location.href = cellUrl(p.id, p.name)); // on to the title screen with it
-  // Minato Mirai, unless the browser says where the player is
-  let here = { lat: 35.4571, lon: 139.6325 };
+  // Sapporo Odori, unless the browser says where the player is
+  let here = { lat: 43.05393, lon: 141.34634 };
   pick.onclick = () => openJapanPicker(go, here);
 
   let busy = false;
@@ -41,7 +41,7 @@ export function showFirstMap(ui: HTMLElement) {
       }
     };
   };
-  const unknown = () => offer('地図がまだありません。現在地がわからないので、みなとみらいのあたり（2km四方）の地図をダウンロードしますか？');
+  const unknown = () => offer('地図がまだありません。現在地がわからないので、札幌・大通公園のあたり（2km四方）の地図をダウンロードしますか？');
 
   text.textContent = '地図がまだありません。現在地を調べています…（位置情報の利用を許可してください）';
   if (!navigator.geolocation) return unknown();

@@ -15,7 +15,7 @@ export const addressLines = (name: string) =>
 /** Set by tools/make_public.py: the one map (as JSON) of a copy for the web, which must not name the home maps. */
 const ONLY: string | undefined = import.meta.env.VITE_PUBLIC_MAP;
 /** The map played when the address names none. */
-export const DEFAULT: Place = ONLY ? JSON.parse(ONLY) : { id: 'p3546287_13964143', name: '横浜市西区みなとみらい一丁目', lat: 35.46287, lon: 139.64143 };
+export const DEFAULT: Place = ONLY ? JSON.parse(ONLY) : { id: 'p4305393_14134634', name: '札幌市中央区大通西', lat: 43.05393, lon: 141.34634 };
 /**
  * The point the lattice of 2 km squares is counted from, and the latitude the width of its columns is worked out at.
  * The ids of the maps already saved depend on both (a copy for the web has only its own map and counts from there).

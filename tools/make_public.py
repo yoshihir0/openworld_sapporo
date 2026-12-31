@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'citymap_public'
 
-wanted = sys.argv[1] if len(sys.argv) > 1 else 'p3546287_13964143'
+wanted = sys.argv[1] if len(sys.argv) > 1 else 'p4305393_14134634'
 maps = json.loads((ROOT / 'public/maps/index.json').read_text(encoding='utf-8'))
 place = next((m for m in maps if m['id'] == wanted), None)
 if place is None:

@@ -169,7 +169,7 @@ def fetch_osm():
 out body; >; out skel qt;"""
 
     def get():
-        for host in ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']:
+        for host in ['https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']:
             try:
                 r = requests.post(host, data={'data': q}, headers=UA, timeout=180)
                 if r.status_code == 200 and r.content[:1] == b'{':
@@ -180,7 +180,7 @@ out body; >; out skel qt;"""
             time.sleep(5)
         raise RuntimeError('Overpass unavailable')
 
-    return json.loads(cached('osm_' + hashlib.md5(q.encode()).hexdigest()[:8] + '.json', get))
+    return json.loads(cached('osm_' + hashlib.md5(q.encode()).hexdigest()[:8] + '.json', get).decode('utf-8', 'replace'))
 
 
 ROAD_CLASS = {  # class id, default width (m), cars allowed, AI traffic allowed

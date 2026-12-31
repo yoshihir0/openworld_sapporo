@@ -10,6 +10,7 @@ import { Effects } from './world/Effects';
 import { Fuji } from './world/Fuji';
 import { FerrisWheel } from './world/FerrisWheel';
 import { LANDMARKS, wheelRadius } from './world/landmarks';
+import { buildSapporoClockTower, buildSapporoTvTower, type AnimatedLandmark } from './world/SapporoLandmarks';
 import { Player } from './entities/Player';
 import { Vehicle, GEARS, VehicleKind, collideVehicles } from './entities/Vehicle';
 import { Helicopter } from './entities/Helicopter';
@@ -36,10 +37,13 @@ const WEATHER_ORDER: Weather[] = ['clear', 'cloudy', 'rain', 'fog'];
 
 // the airliner is in one map only: on the paved ground north of the seaside park, nose east over the harbour to take off
 const PLANE_MAP = 'p3546287_13964143'; // Minato Mirai
+const SAPPORO_MAP = 'p4305393_14134634'; // Central Sapporo (Odori Park / Susukino)
 const PLANE_AT = { x: -400, z: -50, heading: 1.6 };
 // where every map starts the player and parks the helicopter (local metres: x east, z south)
 const SPAWN = { x: 0, z: 0 }; // the middle of the map (or the road nearest to it)
+const SAPPORO_SPAWN = { x: 590, z: -674 }; // Odori Park Nishi 3-chome facing TV Tower
 const HELIPADS = [{ x: -92, z: -110 }];
+const SAPPORO_HELIPADS = [{ x: 640, z: -690 }]; // Odori Park Nishi 2-chome
 const HELI_BY_PLANE = [{ x: -359, z: -38 }]; // in PLANE_MAP it waits on the H painted on the ground, beside the airliner
 
 export class Game {
@@ -54,6 +58,7 @@ export class Game {
   readonly env: Environment;
   private fuji: Fuji;
   private wheel: FerrisWheel | null = null;
+  private landmarks: AnimatedLandmark[] = [];
   readonly effects: Effects;
   readonly player = new Player();
   readonly hud: Hud;
@@ -90,7 +95,8 @@ export class Game {
 
   constructor(readonly canvas: HTMLCanvasElement, uiRoot: HTMLElement, data: WorldData, renderer?: THREE.EngineRenderer) {
     this.city = new City(data);
-    this.spawnPoint = this.city.sideSpot(SPAWN.x, SPAWN.z);
+    const sp = CELL_ID === SAPPORO_MAP ? SAPPORO_SPAWN : SPAWN;
+    this.spawnPoint = this.city.sideSpot(sp.x, sp.z);
     this.renderer = renderer ?? new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -114,10 +120,11 @@ export class Game {
 
     this.modelsReady = addModels(this.scene, this.city);
     this.spawnStarterCar();
-    this.resetPlayer();
+    this.resetPlayer(CELL_ID === SAPPORO_MAP ? Math.PI / 2 : Math.PI);
     this.peds = new Pedestrians(this);
     this.traffic = new Traffic(this);
-    for (const at of CELL_ID === PLANE_MAP ? HELI_BY_PLANE : HELIPADS) {
+    const helipads = CELL_ID === PLANE_MAP ? HELI_BY_PLANE : CELL_ID === SAPPORO_MAP ? SAPPORO_HELIPADS : HELIPADS;
+    for (const at of helipads) {
       const s = this.city.clearSpot(at.x, at.z, 5.5);
       const h = new Helicopter({ x: s.x, z: s.z, heading: Math.PI }, this.city);
       this.helis.push(h);
@@ -132,12 +139,24 @@ export class Game {
       this.scene.add(plane.group);
     }
 
-    // the big wheel, where the editor last put it
-    const wheelAt = (data.landmarks ?? LANDMARKS[CELL_ID])?.find((l) => l.kind === 'wheel');
+    // landmarks (Ferris wheel, Sapporo TV Tower, Sapporo Clock Tower)
+    const marks = data.landmarks ?? LANDMARKS[CELL_ID] ?? [];
+    const wheelAt = marks.find((l) => l.kind === 'wheel');
     if (wheelAt) {
       const { x, z, dir, height } = wheelAt;
       this.wheel = new FerrisWheel(x, z, this.city.groundHeight(x, z), dir, this.city.collision, wheelRadius(height));
       this.scene.add(this.wheel.group);
+    }
+    for (const m of marks) {
+      if (m.kind === 'tvtower') {
+        const lm = buildSapporoTvTower(m.x, m.z, this.city.groundHeight(m.x, m.z), m.dir, this.city.collision);
+        this.landmarks.push(lm);
+        this.scene.add(lm.group);
+      } else if (m.kind === 'clocktower') {
+        const lm = buildSapporoClockTower(m.x, m.z, this.city.groundHeight(m.x, m.z), m.dir, this.city.collision);
+        this.landmarks.push(lm);
+        this.scene.add(lm.group);
+      }
     }
 
     // one Hana Akari set on each line of the Loop Line, the second starting part-way round
@@ -445,6 +464,7 @@ export class Game {
       this.rig.update(dt, this.input, this.player.pos, null, 0, this.city.collision);
     }
     this.fuji.update(this.player.pos, this.camera, this.env);
+    for (const lm of this.landmarks) lm.update(this.env.day, this.playTime);
     this.gfx.render(dt);
     // straight after drawing, while the picture is still there to be read
     if (this.state === 'playing' && !this.hud.mapOpen && this.input.wasPressed('KeyV')) this.takePhoto();

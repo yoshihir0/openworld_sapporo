@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "citymap-sapporo",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "./citymap_public"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

@@ -326,6 +326,7 @@ export class City {
       }
     };
 
+    const customMarks = (data.landmarks ?? []).filter((l) => l.kind === 'tvtower' || l.kind === 'clocktower');
     for (const bd of data.buildings) {
       const p = bd.pts;
       let lo = Infinity, hi = -Infinity, cx = 0, cz = 0;
@@ -335,6 +336,7 @@ export class City {
         cx += p[i]; cz += p[i + 1];
       }
       cx /= p.length / 2; cz /= p.length / 2;
+      if (customMarks.some((l) => Math.hypot(cx - l.x, cz - l.z) < 24)) continue;
       this.buildingCount++;
       const base = lo - 0.6;
       if (bd.h > 200) {

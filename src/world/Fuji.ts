@@ -7,7 +7,10 @@ import * as THREE from '../engine';
 import { clamp, lerp } from '../config';
 import type { Environment } from './Environment';
 
-const PEAK = { lat: 35.3606, lon: 138.7274 };
+const PEAKS = [
+  { lat: 35.3606, lon: 138.7274, scale: 1.0 },   // Mt. Fuji
+  { lat: 42.8267, lon: 140.8114, scale: 0.58 },  // Mt. Yotei (Ezo Fuji)
+];
 const AWAY = 2200; // metres from the camera it is drawn at: inside the sky dome
 const LARGER = 2; // drawn this much larger than in life, which would be a few dozen pixels from Yokohama
 const HIDDEN = 200; // km: below the horizon from further than this
@@ -62,12 +65,17 @@ export class Fuji {
   /** `at`: the player, in map metres (x east, z south). */
   update(at: THREE.Vector3, camera: THREE.Camera, env: Environment) {
     const east = 111.32 * Math.cos((this.origin[0] * Math.PI) / 180);
-    const x = (PEAK.lon - this.origin[1]) * east - at.x / 1000, z = -(PEAK.lat - this.origin[0]) * 110.92 - at.z / 1000;
-    const km = Math.hypot(x, z), haze = clamp(MIST + env.overcast * 0.35 + env.fogAmt, 0, 1);
+    let best = PEAKS[0], bestDist = Infinity, bestX = 0, bestZ = 0;
+    for (const p of PEAKS) {
+      const px = (p.lon - this.origin[1]) * east - at.x / 1000, pz = -(p.lat - this.origin[0]) * 110.92 - at.z / 1000;
+      const d = Math.hypot(px, pz);
+      if (d < bestDist) { bestDist = d; best = p; bestX = px; bestZ = pz; }
+    }
+    const x = bestX, z = bestZ, km = bestDist, haze = clamp(MIST + env.overcast * 0.35 + env.fogAmt, 0, 1);
     const fromMap = Math.hypot(x + at.x / 1000, z + at.z / 1000); // by the middle of the map: no coming and going on the way across
     this.mesh.visible = fromMap > NEAR && fromMap < HIDDEN && haze < 0.98;
     if (!this.mesh.visible) return;
-    const s = (AWAY / Math.max(km, CLOSEST)) * LARGER, a = Math.atan2(z, x);
+    const s = (AWAY / Math.max(km, CLOSEST)) * LARGER * best.scale, a = Math.atan2(z, x);
     // the earth's curve takes the foot of a far mountain below the horizon
     const sunk = ((km * km) / (2 * 6371)) * s;
     this.mesh.position.set(camera.position.x + Math.cos(a) * AWAY, camera.position.y - sunk, camera.position.z + Math.sin(a) * AWAY);

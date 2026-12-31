@@ -205,7 +205,7 @@ function alphard(): CarDef {
       p.put(circle(0, 0.86, 0.05), '#d3d6d9', FIN.chrome);
       p.put(circle(0, 0.86, 0.034), '#101113', FIN.gloss);
       for (const s of [-1, 1]) p.put(poly([[s * 0.74, 0.97], [s * 0.3, 0.97], [s * 0.34, 0.925], [s * 0.74, 0.9]]), '#14171b', FIN.lens);
-      plate(p, 0, 0.44, 'なにわ 300', 'ろ', '88-01');
+      plate(p, 0, 0.44, '札幌 300', 'ろ', '88-01');
       p.view('rear');
       p.put(rect(-1, 0, 2, 2), '#ffffff', FIN.metallic, true);
       windowCut(p, rect(-0.7, 1.26, 1.4, 0.5, 0.06));
@@ -218,7 +218,7 @@ function alphard(): CarDef {
       }
       seam(p, [[-0.8, 0.64], [0.8, 0.64]]);
       p.put(rect(-0.78, 0.36, 1.56, 0.03), '#d3d6d9', FIN.chrome);
-      plate(p, 0, 0.86, 'なにわ 300', 'ろ', '88-01');
+      plate(p, 0, 0.86, '札幌 300', 'ろ', '88-01');
     },
     build(b: CarBuilder, color: number) {
       b.hull({
@@ -314,7 +314,7 @@ function ambulance(): CarDef {
         }
         p.put(rect(1.2, 1.12, 0.17, 0.035, 0.015), '#cfd2d6', FIN.chrome);
         p.text('OSAKA FIRE DEPT. AMBULANCE', -0.75, 2.17, 0.105, BLUE, { weight: 700, maxW: 3.4 });
-        p.text('大阪市消防局', -0.78, 0.99, 0.15, INK, { font: GOTHIC, weight: 900, spread: 0.26 });
+        p.text('札幌市消防局', -0.78, 0.99, 0.15, INK, { font: GOTHIC, weight: 900, spread: 0.26 });
         shield(p, 1.62 + dir * 0.2, 1.0, 0.2);
         p.text('A 350', 1.62 - dir * 0.13, 0.99, 0.1, '#d3191c', { weight: 700 });
         p.put(rect(-2.6, 0.92, 0.36, 0.11, 0.01), '#f08a1c', FIN.paint);
@@ -337,12 +337,12 @@ function ambulance(): CarDef {
       }
       p.put(rect(-0.5, 0.47, 1.0, 0.1, 0.02), '#111214', FIN.plastic);
       p.put(rect(-0.82, 0.42, 1.64, 0.03), '#b9bcc0', FIN.plastic);
-      plate(p, 0.24, 0.66, 'なにわ 800', 'す', '72-58');
+      plate(p, 0.24, 0.66, '札幌 800', 'す', '72-58');
       p.view('rear');
       p.put(rect(-1.05, 0, 2.1, 2.6), WHITE, FIN.paint);
       windowCut(p, rect(-0.74, 1.38, 1.48, 0.6, 0.07));
       p.text('AMBULANCE', 0, 2.16, 0.13, BLUE, { weight: 700, maxW: 1.5 });
-      p.text('大阪市消防局', 0, 1.15, 0.12, INK, { font: GOTHIC, weight: 900, spread: 0.2 });
+      p.text('札幌市消防局', 0, 1.15, 0.12, INK, { font: GOTHIC, weight: 900, spread: 0.2 });
       for (const s of [-1, 1]) {
         p.put(rect(s * 0.85 - 0.05, 0.9, 0.1, 0.44, 0.02), '#8f1014', FIN.lens);
         p.put(rect(s * 0.85 - 0.05, 1.36, 0.1, 0.12, 0.02), '#c27616', FIN.lens);
@@ -350,7 +350,7 @@ function ambulance(): CarDef {
       seam(p, [[-0.86, 0.66], [0.86, 0.66]]);
       p.put(rect(-0.9, 0.44, 1.8, 0.14, 0.02), '#c9ccd0', FIN.steel);
       p.put(rect(-0.2, 0.84, 0.4, 0.04, 0.02), '#cfd2d6', FIN.chrome);
-      plate(p, 0, 0.74, 'なにわ 800', 'す', '72-58');
+      plate(p, 0, 0.74, '札幌 800', 'す', '72-58');
     },
     build(b: CarBuilder) {
       const color = 0xffffff, white = 0xf3f3f0;
@@ -466,11 +466,11 @@ function rescueTruck(): CarDef {
         for (const z of [2.75, 1.7]) p.put(rect(z, 1.55, 0.18, 0.04, 0.015), '#101113', FIN.plastic);
         p.put(rect(1.9, 2.42, 0.4, 0.17, 0.01), '#f4f4f1', FIN.paint);
         p.text('本部', 2.1, 2.5, 0.1, '#15171a', { font: GOTHIC, weight: 900 });
-        p.text('大阪市消防局', 3.1, 1.5, 0.075, '#ffffff', { font: GOTHIC, weight: 900, spread: 0.125 });
+        p.text('札幌市消防局', 3.1, 1.5, 0.075, '#ffffff', { font: GOTHIC, weight: 900, spread: 0.125 });
         p.put(poly([[3.1 + dir * 0.36 - 0.07, 1.4], [3.1 + dir * 0.36 + 0.07, 1.4], [3.1 + dir * 0.36 + 0.07, 1.3], [3.1 + dir * 0.36, 1.24], [3.1 + dir * 0.36 - 0.07, 1.3]]), '#1b3f9c', FIN.paint);
         p.line(poly([[3.1 + dir * 0.36 - 0.07, 1.4], [3.1 + dir * 0.36 + 0.07, 1.4], [3.1 + dir * 0.36 + 0.07, 1.3], [3.1 + dir * 0.36, 1.24], [3.1 + dir * 0.36 - 0.07, 1.3]]), 0.012, '#f2c21a');
         p.text('ASR10', 3.1 - dir * 0.1, 1.32, 0.075, '#ffffff', { weight: 700 });
-        p.text('大阪市消防局', 2.08, 1.3, 0.075, '#ffffff', { font: GOTHIC, weight: 900, spread: 0.125 });
+        p.text('札幌市消防局', 2.08, 1.3, 0.075, '#ffffff', { font: GOTHIC, weight: 900, spread: 0.125 });
       }
       p.view('top');
       p.put(rect(-3.9, -1.25, 7.8, 2.5), RED, FIN.paint);
@@ -493,7 +493,7 @@ function rescueTruck(): CarDef {
           const x = s * (0.72 + k * 0.11);
           p.put(poly([[x, 0.95], [x + s * 0.055, 0.95], [x + s * 0.165, 1.2], [x + s * 0.11, 1.2]]), '#f2c21a', FIN.paint);
         }
-      p.text('大阪市消防局', 0, 2.9, 0.07, '#ffffff', { font: GOTHIC, weight: 900, spread: 0.12 });
+      p.text('札幌市消防局', 0, 2.9, 0.07, '#ffffff', { font: GOTHIC, weight: 900, spread: 0.12 });
       plate(p, 0, 1.1, '大阪 800', 'す', '14-69', { big: true });
     },
     build(b: CarBuilder) {
@@ -627,7 +627,7 @@ function bus(): CarDef {
       p.text('市内循環', 0, 2.64, 0.2, '#ffb22e', { font: GOTHIC, weight: 900, spread: 0.3 });
       p.put(rect(-1.04, 0.92, 2.08, 0.2, 0.03), GREEN, FIN.paint);
       for (const s of [-1, 1]) p.put(rect(s * 0.74 - 0.18, 0.64, 0.36, 0.17, 0.05), '#d9dcdf', FIN.lens);
-      plate(p, 0, 0.72, '横浜 200', 'か', '12-34', { big: true });
+      plate(p, 0, 0.72, '札幌 200', 'か', '12-34', { big: true });
       p.view('rear');
       p.put(rect(-1.25, 0, 2.5, 3.1), CREAM, FIN.paint);
       windowCut(p, rect(-0.9, 1.72, 1.8, 0.72, 0.08), 0.05);
@@ -638,7 +638,7 @@ function bus(): CarDef {
         p.put(rect(s * 0.93 - 0.07, 1.28, 0.14, 0.36, 0.02), '#8f1014', FIN.lens);
         p.put(rect(s * 0.93 - 0.07, 1.66, 0.14, 0.16, 0.02), '#c27616', FIN.lens);
       }
-      plate(p, 0, 0.72, '横浜 200', 'か', '12-34', { big: true });
+      plate(p, 0, 0.72, '札幌 200', 'か', '12-34', { big: true });
     },
     build(b: CarBuilder) {
       b.hull({

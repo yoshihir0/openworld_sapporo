@@ -3,7 +3,9 @@ dist
 tools/.cache
 __pycache__
 map_backups
-public/maps
+public/maps/*
+!public/maps/index.json
+!public/maps/p4305393_14134634/
 citymap_public
 .venv
 .claude
